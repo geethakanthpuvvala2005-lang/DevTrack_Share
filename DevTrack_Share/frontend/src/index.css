@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #F6F6F3;
+  --color-surface: #FFFFFF;
+  --color-ink: #141413;
+  --color-muted: #575650;
+  --color-hairline: #D8D7D0;
+  --color-accent: #E5481A;
+  --color-accent-hover: #C93B12;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  button,
+  [type="button"],
+  [type="submit"],
+  select {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #E5481A;
+    outline-offset: 2px;
+  }
+}
+
+/* Native top-layer modal containment */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #141413;
+  border-radius: 2px;
+  background-color: #FFFFFF;
+  color: #141413;
+  box-shadow: 4px 4px 0 #141413;
+  max-width: min(32rem, calc(100vw - 2rem));
+  width: 100%;
+}
+
+dialog::backdrop {
+  background-color: rgba(20, 20, 19, 0.45);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
